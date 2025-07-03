@@ -1,18 +1,19 @@
 import { Request, Response } from "express";
-import { createUsersService, getUsersService, deleteUsersService } from "../services/usersService";
-import IUser from "../interfaces/IUser";
 
-export const createUsers = async (req: Request,res: Response) => {
-    const { name, email,active } = req.body;
-    const newUser: IUser= await createUsersService({name, email, active})
-    res.status(201).json(newUser)
-}
+
 export const getUsers = async (req: Request,res: Response) => {
-    const users: IUser[] = await getUsersService();
-    res.status(200).json(users);
-}
-export const deleteUsers = async (req: Request,res: Response) => {
-    const {id} = req.body;
-    await deleteUsersService(id);
-    res.status(200).json({message:"Eliminado correctamente"});
-}
+     res.send("Obtener listado de todos los usuarios.");
+};
+
+export const getUserById = async (req: Request,res: Response) => {
+    const {id} =req.params;
+    res.send(`Obtener el detalle del Usuario ID:${id}`)
+};
+
+export const registerUser = async (req: Request,res: Response) => {
+  res.send("Registrar un nuevo usuario")
+};
+
+export const loginUser = async (req:Request, res:Response ) => {
+    res.send("Login del usuario")
+};

@@ -1,7 +1,12 @@
 import UserDto from "../dto/userDto";
 import IUser from "../interfaces/IUser"
 
-let users: IUser[] = [];
+let users: IUser[] = [{
+    id:2,
+    name: "Leon",
+    email: "Lecho2025@gmail.com",
+    active:true
+}];
 let id: number = 1;
 
 export const createUsersService = async (userData: UserDto) : Promise<IUser> => {
