@@ -1,19 +1,39 @@
 import { Request, Response } from "express";
+import { UserLoginDto, UserRegisterDto } from "../dto/userDto";
 
-
-export const getUsers = async (req: Request,res: Response) => {
-     res.send("Obtener listado de todos los usuarios.");
+export const getUsersController = (req: Request, res: Response): void => {
+  res.status(200).json({
+    message: "Obtener el listado de todos los usuarios",
+    data: [],
+  });
 };
 
-export const getUserById = async (req: Request,res: Response) => {
-    const {id} =req.params;
-    res.send(`Obtener el detalle del Usuario ID:${id}`)
+export const getUserByIdController = (
+  req: Request<{ id: string }>,
+  res: Response
+): void => {
+  res.status(200).json({
+    message: "Obtener el detalle de un usuario especifico",
+    data: {},
+  });
 };
 
-export const registerUser = async (req: Request,res: Response) => {
-  res.send("Registrar un nuevo usuario")
+export const registerUserController = (
+  req: Request<unknown, unknown, UserRegisterDto>,
+  res: Response
+): void => {
+  res.status(201).json({
+    message: "Obtener el regustro de un nuevo usuario",
+    data: {},
+  });
 };
 
-export const loginUser = async (req:Request, res:Response ) => {
-    res.send("Login del usuario")
+export const loginUserController = (
+  req: Request<unknown, unknown, UserLoginDto>,
+  res: Response
+): void => {
+  res.status(201).json({
+    message: "Login de usuario en la aplicacion",
+    data: {},
+  });
 };

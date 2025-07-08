@@ -1,8 +1,12 @@
-interface UserDto {
-    name:string,
-    email:string,
-    active:boolean
+export interface UserRegisterDto {
+  name: string;
+  email: string;
+  dni: number;
+  username: string;
+  password: string;
 }
 
-
-export default UserDto;
+export interface UserLoginDto {
+  username: string;
+  password: string;
+}

@@ -4,10 +4,10 @@ import { cancelAppointment, getAppointments, getAppointmentsById, scheduleAppoin
 
 const appointmentsRouter = Router();
 
-appointmentsRouter.get("/appointments",getAppointments);
-appointmentsRouter.get("/appointments/:id",getAppointmentsById)
-appointmentsRouter.post("/appointments/schedule",scheduleAppointment);
-appointmentsRouter.put("/appointments/cancel",cancelAppointment);
+appointmentsRouter.get("/",getAppointments);
+appointmentsRouter.get("/:id",getAppointmentsById)
+appointmentsRouter.post("/schedule",scheduleAppointment);
+appointmentsRouter.put("/cancel",cancelAppointment);
 
 
 
