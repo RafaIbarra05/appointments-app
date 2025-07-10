@@ -1,37 +1,66 @@
 import { Request, Response } from "express";
-import { UserLoginDto, UserRegisterDto } from "../dto/userDto";
+import { UserLoginDto, UserRegisterDto } from "../dto/userDTO";
+import {
+  getUsersByIdService,
+  getUsersService,
+  registerUserService,
+} from "../services/usersService";
 
-export const getUsersController = (req: Request, res: Response): void => {
-  res.status(200).json({
-    message: "Obtener el listado de todos los usuarios",
-    data: [],
-  });
+export const getUsersController = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const users = await getUsersService();
+    res.status(200).json({
+      message: "Obtener el listado de todos los usuarios",
+      data: users,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error instanceof Error ? error.message : `Error desconocido`,
+    });
+  }
 };
 
-export const getUserByIdController = (
+export const getUserByIdController = async (
   req: Request<{ id: string }>,
   res: Response
-): void => {
-  res.status(200).json({
-    message: "Obtener el detalle de un usuario especifico",
-    data: {},
-  });
+): Promise<void> => {
+  try {
+    const userFound = await getUsersByIdService(parseInt(req.params.id, 10));
+    res.status(200).json({
+      message: "Obtener el detalle de un usuario especifico",
+      data: userFound,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error instanceof Error ? error.message : `Error desconocido`,
+    });
+  }
 };
 
-export const registerUserController = (
+export const registerUserController = async (
   req: Request<unknown, unknown, UserRegisterDto>,
   res: Response
-): void => {
-  res.status(201).json({
-    message: "Obtener el regustro de un nuevo usuario",
-    data: {},
-  });
+): Promise<void> => {
+  try {
+    const userRegisterResponse = await registerUserService(req.body);
+    res.status(201).json({
+      message: "Obtener el registro de un nuevo usuario",
+      data: userRegisterResponse,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error instanceof Error ? error.message : `Error desconocido`,
+    });
+  }
 };
 
-export const loginUserController = (
+export const loginUserController = async (
   req: Request<unknown, unknown, UserLoginDto>,
   res: Response
-): void => {
+): Promise<void> => {
   res.status(201).json({
     message: "Login de usuario en la aplicacion",
     data: {},
