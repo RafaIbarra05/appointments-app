@@ -1,4 +1,4 @@
-import { DataSource } from "typeorm";
+import { DataSource, Repository } from "typeorm";
 import {
   DB_DROP,
   DB_HOST,
@@ -9,6 +9,8 @@ import {
   DB_SYNC,
   DB_USER,
 } from "./envs";
+import { User } from "../entities/User.entity";
+import { Credential } from "../entities/Credentials.entities";
 
 export const AppDataSource = new DataSource({
   type: "postgres",
@@ -20,7 +22,11 @@ export const AppDataSource = new DataSource({
   synchronize: DB_SYNC,
   dropSchema: DB_DROP,
   logging: DB_LOG,
-  entities: [],
+  entities: ["src/entities/**/*.ts"],
   subscribers: [],
   migrations: [],
 });
+
+export const UserModel: Repository<User> = AppDataSource.getRepository(User);
+export const CredentialModel: Repository<Credential> =
+  AppDataSource.getRepository(Credential);

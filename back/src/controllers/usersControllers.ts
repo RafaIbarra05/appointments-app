@@ -5,6 +5,7 @@ import {
   getUsersService,
   registerUserService,
 } from "../services/usersService";
+import { IPostgresError } from "../interfaces/IErrorinterfaces";
 
 export const getUsersController = async (
   req: Request,
@@ -51,8 +52,14 @@ export const registerUserController = async (
       data: userRegisterResponse,
     });
   } catch (error) {
+    const err = error as IPostgresError;
     res.status(500).json({
-      message: error instanceof Error ? error.message : `Error desconocido`,
+      message:
+        err instanceof Error
+          ? err.detail
+            ? err.detail
+            : err.message
+          : `Error desconocido`,
     });
   }
 };

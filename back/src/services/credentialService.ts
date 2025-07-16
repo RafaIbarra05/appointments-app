@@ -8,35 +8,36 @@ Implementar una función que recibirá username y password, y deberá chequear s
 
  */
 import bcrypt from "bcrypt";
-import { v4 as uuidv4 } from "uuid";
 import { ICredential } from "../interfaces/ICredential";
+import { Credential } from "../entities/Credentials.entities";
+import { EntityManager } from "typeorm";
 
 const SALT_ROUNDS: number = 10;
 
 const credentialsList: ICredential[] = [];
-
-const checkUserExist = (username: string): void => {
-  const credentialFound = credentialsList.find((c) => c.username === username);
+/* 
+const checkUserExist = async (username: string): Promise<void> => {
+  const credentialFound = await CredentialModel.findOne({
+    where: {
+      username: username,
+    },
+  });
   if (credentialFound) throw new Error(`El usuario ${username} ya existe`);
-};
+}; */
 
 export const getCredentialService = async (
+  entityManager: EntityManager,
   username: string,
   password: string
-): Promise<string> => {
-  checkUserExist(username);
-
+): Promise<Credential> => {
   const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
-  const id: string = uuidv4();
 
-  const credential: ICredential = {
-    id: id,
+  const credential: Credential = entityManager.create(Credential, {
     username: username,
     password: passwordHash,
-  };
+  });
 
-  credentialsList.push(credential);
-  return credential.id;
+  return await entityManager.save(credential);
 };
 
 export const checkUserCredentialService = async (

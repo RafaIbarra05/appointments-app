@@ -1,44 +1,45 @@
+import { AppDataSource, UserModel } from "../config/data-source";
 import { UserRegisterDto, UserResponseDto } from "../dto/userDTO";
-import IUser from "../interfaces/IUser";
+import { User } from "../entities/User.entity";
 import { getCredentialService } from "./credentialService";
-
-const users: IUser[] = [];
-let id: number = 1;
 
 export const registerUserService = async (
   user: UserRegisterDto
 ): Promise<UserResponseDto> => {
-  const idUserCredential = await getCredentialService(
-    user.username,
-    user.password
+  const resultadoTransaccion = AppDataSource.transaction(
+    async (entityManager) => {
+      const idUserCredential = await getCredentialService(
+        entityManager,
+        user.username,
+        user.password
+      );
+
+      const newUser: User = entityManager.create(User, {
+        name: user.name,
+        birthdate: user.birthdate,
+        email: user.email,
+        nDni: user.nDni,
+        credentials: idUserCredential,
+      });
+      await entityManager.save(newUser);
+      return newUser;
+    }
   );
-
-  const newUser: IUser = {
-    id: id++,
-    name: user.name,
-    birthdate: user.birthdate,
-    email: user.email,
-    nDni: user.dni,
-    credentialsId: idUserCredential,
-  };
-  users.push(newUser);
-
   return {
-    name: newUser.name,
-    email: newUser.email,
+    name: (await resultadoTransaccion).name,
+    email: (await resultadoTransaccion).email,
   };
 };
+
 export const getUsersService = async (): Promise<UserResponseDto[]> => {
-  return users.map((user) => {
-    return {
-      name: user.name,
-      email: user.email,
-    };
-  });
+  return await UserModel.find();
 };
 
-export const getUsersByIdService = async (id: number): Promise<IUser> => {
-  const userFound = users.find((user) => user.id === id);
+export const getUsersByIdService = async (id: number): Promise<User | null> => {
+  const userFound = await UserModel.findOne({
+    where: { id: id },
+    relations: ["credentials"],
+  });
   if (!userFound) throw new Error(`El usuario con el ${id} no fue encontrado`);
   else return userFound;
 };

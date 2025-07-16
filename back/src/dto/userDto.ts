@@ -2,7 +2,7 @@ export interface UserRegisterDto {
   name: string;
   email: string;
   birthdate: Date;
-  dni: number;
+  nDni: number;
   username: string;
   password: string;
 }
