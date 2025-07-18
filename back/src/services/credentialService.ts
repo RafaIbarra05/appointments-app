@@ -8,13 +8,12 @@ Implementar una función que recibirá username y password, y deberá chequear s
 
  */
 import bcrypt from "bcrypt";
-import { ICredential } from "../interfaces/ICredential";
 import { Credential } from "../entities/Credentials.entities";
 import { EntityManager } from "typeorm";
+import { CredentialModel } from "../config/data-source";
 
 const SALT_ROUNDS: number = 10;
 
-const credentialsList: ICredential[] = [];
 /* 
 const checkUserExist = async (username: string): Promise<void> => {
   const credentialFound = await CredentialModel.findOne({
@@ -43,16 +42,17 @@ export const getCredentialService = async (
 export const checkUserCredentialService = async (
   username: string,
   password: string
-): Promise<string> => {
-  // Buscar usuario
-  const existing: ICredential | undefined = credentialsList.find(
-    (c) => c.username === username
-  );
-  if (!existing) throw new Error("Usuario o contraseña no encontrados");
+): Promise<number> => {
+  const credentialFound = await CredentialModel.findOne({
+    where: { username: username },
+  });
+  if (!credentialFound) {
+    throw new Error("Usuario o contraseña no valido");
+  }
 
-  // Comparar contraseña
-  const isMatch = await bcrypt.compare(password, existing.password);
-  if (!isMatch) throw new Error("Usuario o contraseña no encontrados");
-
-  return existing.id;
+  const isMatch = await bcrypt.compare(password, credentialFound?.password);
+  if (!isMatch) {
+    throw new Error("Usuario o contraseña no valido");
+  }
+  return credentialFound.id;
 };

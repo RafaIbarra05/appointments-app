@@ -1,7 +1,15 @@
 import { AppDataSource, UserModel } from "../config/data-source";
-import { UserRegisterDto, UserResponseDto } from "../dto/userDTO";
+import {
+  UserLoginDto,
+  UserLoginSccDto,
+  UserRegisterDto,
+  UserResponseDto,
+} from "../dto/userDTO";
 import { User } from "../entities/User.entity";
-import { getCredentialService } from "./credentialService";
+import {
+  checkUserCredentialService,
+  getCredentialService,
+} from "./credentialService";
 
 export const registerUserService = async (
   user: UserRegisterDto
@@ -38,12 +46,32 @@ export const getUsersService = async (): Promise<UserResponseDto[]> => {
 export const getUsersByIdService = async (id: number): Promise<User | null> => {
   const userFound = await UserModel.findOne({
     where: { id: id },
-    relations: ["credentials"],
+    //  relations: ["appointments"],
   });
   if (!userFound) throw new Error(`El usuario con el ${id} no fue encontrado`);
   else return userFound;
 };
 
+export const loginUserService = async (
+  user: UserLoginDto
+): Promise<UserLoginSccDto> => {
+  const credentialId: number = await checkUserCredentialService(
+    user.username,
+    user.password
+  );
+
+  const userFound: User | null = await UserModel.findOne({
+    where: { credentials: { id: credentialId } },
+  });
+
+  return {
+    id: userFound?.id ?? 0,
+    name: userFound?.name ?? "",
+    email: userFound?.email ?? "",
+    birthdate: userFound?.birthdate ?? new Date(),
+    nDni: userFound?.nDni ?? 0,
+  };
+};
 /* En el servicio de usuarios:
 
 Implementar una función que pueda retornar el arreglo completo de usuarios.

@@ -1,8 +1,9 @@
 import { Request, Response } from "express";
-import { UserLoginDto, UserRegisterDto } from "../dto/userDTO";
+import { UserLoginDto, UserLoginSccDto, UserRegisterDto } from "../dto/userDTO";
 import {
   getUsersByIdService,
   getUsersService,
+  loginUserService,
   registerUserService,
 } from "../services/usersService";
 import { IPostgresError } from "../interfaces/IErrorinterfaces";
@@ -35,7 +36,7 @@ export const getUserByIdController = async (
       data: userFound,
     });
   } catch (error) {
-    res.status(500).json({
+    res.status(404).json({
       message: error instanceof Error ? error.message : `Error desconocido`,
     });
   }
@@ -53,7 +54,7 @@ export const registerUserController = async (
     });
   } catch (error) {
     const err = error as IPostgresError;
-    res.status(500).json({
+    res.status(400).json({
       message:
         err instanceof Error
           ? err.detail
@@ -68,8 +69,15 @@ export const loginUserController = async (
   req: Request<unknown, unknown, UserLoginDto>,
   res: Response
 ): Promise<void> => {
-  res.status(201).json({
-    message: "Login de usuario en la aplicacion",
-    data: {},
-  });
+  try {
+    const user: UserLoginSccDto = await loginUserService(req.body);
+    res.status(200).json({
+      login: true,
+      user,
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: error instanceof Error ? error.message : `Error desconocido`,
+    });
+  }
 };

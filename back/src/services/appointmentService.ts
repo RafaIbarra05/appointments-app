@@ -1,9 +1,10 @@
 import { ScheduleAppDTO } from "../dto/AppointmentsDTO";
+import { Appointment } from "../entities/Appointments.entity";
 import { IAppointment, Status } from "../interfaces/IAppointments";
+import { AppointmentRepository } from "../repositories/Appointments.Repository";
 import { getUsersByIdService } from "./usersService";
 
 const appointmenstList: IAppointment[] = [];
-let id: number = 1;
 
 export const getAppService = async (): Promise<IAppointment[]> => {
   return appointmenstList;
@@ -26,28 +27,31 @@ export const cancelledAppService = async (
 };
 
 export const registerAppService = async (
-  appointments: ScheduleAppDTO
+  appointment: ScheduleAppDTO
 ): Promise<ScheduleAppDTO> => {
-  await getUsersByIdService(appointments.userId);
+  await getUsersByIdService(appointment.userId);
 
-  const appFound = appointmenstList.find(
-    (app) =>
-      new Date(app.date).getTime() === new Date(appointments.date).getTime() &&
-      app.time === appointments.time &&
-      app.userId === appointments.userId
+  await AppointmentRepository.validateAllowAppointment(
+    appointment.date,
+    appointment.time
   );
-  if (appFound)
-    throw Error(`El turno ya existe para el usuario ${appointments.userId}`);
+  await AppointmentRepository.validateExistisAppointment(
+    appointment.userId,
+    appointment.date,
+    appointment.time
+  );
 
-  const appointment: IAppointment = {
-    id: id++,
-    date: new Date(appointments.date),
-    time: appointments.time,
-    userId: appointments.userId,
-    status: Status.active,
+  const newAppointment: Appointment = AppointmentRepository.create({
+    date: appointment.date,
+    time: appointment.time,
+    user: { id: appointment.userId },
+  });
+  await AppointmentRepository.save(newAppointment);
+  return {
+    date: newAppointment.date,
+    time: newAppointment.time,
+    userId: newAppointment.user.id,
   };
-  appointmenstList.push(appointment);
-  return appointment;
 };
 
 /* 

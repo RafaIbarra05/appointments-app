@@ -3,10 +3,13 @@ import {
   CreateDateColumn,
   Entity,
   JoinColumn,
+  OneToMany,
   OneToOne,
   PrimaryGeneratedColumn,
+  UpdateDateColumn,
 } from "typeorm";
 import { Credential } from "./Credentials.entities";
+import { Appointment } from "./Appointments.entity";
 
 @Entity("users")
 export class User {
@@ -24,9 +27,10 @@ export class User {
   @OneToOne(() => Credential, { cascade: true })
   @JoinColumn()
   credentials: Credential;
+  @OneToMany(() => Appointment, (appointment) => appointment.user)
+  appointments: Appointment[];
   @CreateDateColumn()
   createdAt: Date;
-
-  @CreateDateColumn()
+  @UpdateDateColumn()
   updateAt: Date;
 }
