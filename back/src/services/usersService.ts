@@ -46,7 +46,7 @@ export const getUsersService = async (): Promise<UserResponseDto[]> => {
 export const getUsersByIdService = async (id: number): Promise<User | null> => {
   const userFound = await UserModel.findOne({
     where: { id: id },
-    //  relations: ["appointments"],
+    relations: ["appointments"],
   });
   if (!userFound) throw new Error(`El usuario con el ${id} no fue encontrado`);
   else return userFound;

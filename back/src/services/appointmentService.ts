@@ -1,25 +1,22 @@
 import { ScheduleAppDTO } from "../dto/AppointmentsDTO";
 import { Appointment } from "../entities/Appointments.entity";
-import { IAppointment, Status } from "../interfaces/IAppointments";
+import { Status } from "../interfaces/IAppointments";
 import { AppointmentRepository } from "../repositories/Appointments.Repository";
+
 import { getUsersByIdService } from "./usersService";
 
-const appointmenstList: IAppointment[] = [];
-
-export const getAppService = async (): Promise<IAppointment[]> => {
-  return appointmenstList;
+export const getAppService = async (): Promise<Appointment[]> => {
+  return await AppointmentRepository.find();
 };
 
-export const getAppByIdService = async (id: number): Promise<IAppointment> => {
-  const appFound = appointmenstList.find((app) => app.id === id);
+export const getAppByIdService = async (id: number): Promise<Appointment> => {
+  const appFound = await AppointmentRepository.findOne({ where: { id: id } });
   if (!appFound) throw new Error(`El turno ${id} no fue encontrado`);
   else return appFound;
 };
 
-export const cancelledAppService = async (
-  id: number
-): Promise<IAppointment> => {
-  const appFound = appointmenstList.find((app) => app.id === id);
+export const cancelledAppService = async (id: number): Promise<Appointment> => {
+  const appFound = await AppointmentRepository.findOne({ where: { id: id } });
   if (!appFound) throw new Error(`El turno ${id} no fue encontrado`);
 
   appFound.status = Status.cancelled;
@@ -31,11 +28,11 @@ export const registerAppService = async (
 ): Promise<ScheduleAppDTO> => {
   await getUsersByIdService(appointment.userId);
 
-  await AppointmentRepository.validateAllowAppointment(
+  await AppointmentRepository.validateAllowApp(
     appointment.date,
     appointment.time
   );
-  await AppointmentRepository.validateExistisAppointment(
+  AppointmentRepository.validateExistApp(
     appointment.userId,
     appointment.date,
     appointment.time
@@ -46,6 +43,7 @@ export const registerAppService = async (
     time: appointment.time,
     user: { id: appointment.userId },
   });
+
   await AppointmentRepository.save(newAppointment);
   return {
     date: newAppointment.date,

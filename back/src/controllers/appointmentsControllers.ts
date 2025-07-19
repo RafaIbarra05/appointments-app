@@ -16,11 +16,12 @@ export const getAppointments = async (
       data: await getAppService(),
     });
   } catch (error) {
-    res.status(500).json({
+    res.status(404).json({
       message: error instanceof Error ? error.message : `Error desconocido`,
     });
   }
 };
+
 export const getAppointmentsById = async (
   req: Request,
   res: Response
@@ -31,7 +32,7 @@ export const getAppointmentsById = async (
       data: await getAppByIdService(parseInt(req.params.id, 10)),
     });
   } catch (error) {
-    res.status(500).json({
+    res.status(404).json({
       message: error instanceof Error ? error.message : `Error desconocido`,
     });
   }
@@ -41,12 +42,12 @@ export const scheduleAppointment = async (
   res: Response
 ): Promise<void> => {
   try {
-    res.status(200).json({
+    res.status(201).json({
       mesagge: `Agendar un nuevo turno`,
       data: await registerAppService(req.body),
     });
   } catch (error) {
-    res.status(500).json({
+    res.status(400).json({
       message: error instanceof Error ? error.message : `Error desconocido`,
     });
   }
@@ -62,7 +63,7 @@ export const cancelAppointment = async (
       data: await cancelledAppService(parseInt(req.params.id, 10)),
     });
   } catch (error) {
-    res.status(500).json({
+    res.status(404).json({
       message: error instanceof Error ? error.message : `Error desconocido`,
     });
   }
