@@ -1,36 +1,43 @@
-export const myAppointments = [
+const myAppointments = [
   {
     id: 1,
     date: "2025-07-21",
     time: "17:59",
+    status: "Active",
   },
   {
     id: 2,
     date: "2025-07-22",
     time: "17:59",
+    status: "Active",
   },
   {
     id: 3,
     date: "2025-07-23",
     time: "17:59",
+    status: "Active",
   },
   {
     id: 4,
     date: "2025-07-24",
     time: "17:59",
+    status: "Active",
   },
   {
     id: 5,
     date: "2025-07-25",
     time: "17:59",
+    status: "Active",
   },
   {
     id: 6,
     date: "2025-07-26",
     time: "17:59",
+    status: "Active",
   },
 ];
 
+export default myAppointments;
 /* 
 
 {
