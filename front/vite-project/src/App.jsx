@@ -1,4 +1,6 @@
+import NavBar from './components/NavBar'
 import Home from './viewss/Home'
+import MisTurnos from './viewss/MisTurnos'
 import './App.css'
 
 function App() {
@@ -6,7 +8,9 @@ function App() {
 
   return (
     <>
- <Home> </Home>
+    <NavBar/>
+ <Home/>
+<MisTurnos/>
     </>
   )
 }
