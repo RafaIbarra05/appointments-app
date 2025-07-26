@@ -1,16 +1,19 @@
-import NavBar from './components/NavBar'
-import Home from './viewss/Home/Home'
-import MisTurnos from './viewss/MisTurnos/MisTurnos'
+import Header from './components/Header/Header.jsx'
+import NavBar from './components/NavBar/NavBar.jsx'
+import Home from './viewss/Home/Home.jsx'
+import MisTurnos from './viewss/MisTurnos/MisTurnos.jsx'
 import './App.css'
 
 function App() {
 
+  console.log("App renderizada")
 
   return (
     <>
-    <NavBar/>
+    <Header/>  
+{/*     <NavBar/> */}
  <Home/>
-<MisTurnos/>
+{/* <MisTurnos/> */}
     </>
   )
 }

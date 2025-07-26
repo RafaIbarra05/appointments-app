@@ -1,16 +1,17 @@
 const NavBar = () => {
 
     return(
-        <>
-     <div>
+    <>   
+
         <div>
             <span>HOME</span>
             <span>MIS TURNOS</span>
-            <span>ABOUT</span>
+            <span>CREAR NUEVO TURNO</span>
             <span>CONTACTO</span>
         </div>
-     </div>
-        </>
+     
+    </>
+       
     )
 }
 

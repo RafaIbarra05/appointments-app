@@ -1,4 +1,4 @@
-import { myAppointments } from "../../helpers/myAppointments"
+import  myAppointments from "../../helpers/myAppointments"
 import { useState } from "react"
 
 const MisTurnos = ()=>{

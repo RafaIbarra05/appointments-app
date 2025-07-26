@@ -1,0 +1,31 @@
+.containerHome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.containerImg {
+  width: 55%;
+  height: 85vh;
+  background-size: cover;
+  background-position: center;
+  object-fit: cover;
+  padding: 30px 0px;
+}
+
+.containerText {
+  width: 50%;
+  align-self: flex-start;
+}
+
+.containerText h1 {
+  font-size: 3.5rem; /* Agranda el título */
+  margin-bottom: 2rem;
+}
+
+.containerText p {
+  font-size: 1.7rem; /* Agranda el párrafo */
+  line-height: 1.9; /* Mejora la legibilidad */
+}
