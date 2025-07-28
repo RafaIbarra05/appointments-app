@@ -1,7 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
+import { validateRegister } from "../helpers/validateRegister"
 
-const CreateUser = ({ onSuccess }) => {
+const RegisterUser = ({ onSuccess }) => {
   const [formData, setFormData] = useState({
     name: "",
     birthdate: "",
@@ -11,6 +12,7 @@ const CreateUser = ({ onSuccess }) => {
     password: ""
   });
 
+  const [formErrors, setFormErrors] = useState({});
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
@@ -26,9 +28,17 @@ const CreateUser = ({ onSuccess }) => {
     setError("");
     setSuccess("");
 
+    const errors = validateRegister(formData);
+    setFormErrors(errors);
+
+    if (Object.keys(errors).length > 0) {
+      return; // Si hay errores, no seguimos con el submit
+    }
+
     try {
       // Ajustá la URL a tu endpoint real
       const response = await axios.post("http://localhost:3000/users", formData);
+console.log("Usuario creado:", response.data);
 
       setSuccess("Usuario creado correctamente");
       setFormData({
@@ -39,9 +49,10 @@ const CreateUser = ({ onSuccess }) => {
         username: "",
         password: ""
       });
+          setFormErrors({});
 
       if (onSuccess) onSuccess(); // Por si querés cerrar el modal o actualizar lista
-    } catch (err) {
+    } catch {
       setError("Error al crear usuario");
     }
   };
@@ -57,7 +68,7 @@ const CreateUser = ({ onSuccess }) => {
         value={formData.name}
         onChange={handleChange}
       />
-
+   {formErrors.name && <p>{formErrors.name}</p>}
       <input
         type="date"
         name="birthdate"
@@ -65,6 +76,7 @@ const CreateUser = ({ onSuccess }) => {
         value={formData.birthdate}
         onChange={handleChange}
       />
+ {formErrors.birthdate && <p>{formErrors.birthdate}</p>}
 
       <input
         type="email"
@@ -73,7 +85,7 @@ const CreateUser = ({ onSuccess }) => {
         value={formData.email}
         onChange={handleChange}
       />
-
+   {formErrors.email && <p>{formErrors.email}</p>}
       <input
         type="text"
         name="nDni"
@@ -81,7 +93,7 @@ const CreateUser = ({ onSuccess }) => {
         value={formData.nDni}
         onChange={handleChange}
       />
-
+ {formErrors.nDni && <p>{formErrors.nDni}</p>}
       <input
         type="text"
         name="username"
@@ -89,6 +101,7 @@ const CreateUser = ({ onSuccess }) => {
         value={formData.username}
         onChange={handleChange}
       />
+    {formErrors.username && <p>{formErrors.username}</p>}
 
       <input
         type="password"
@@ -97,6 +110,7 @@ const CreateUser = ({ onSuccess }) => {
         value={formData.password}
         onChange={handleChange}
       />
+    {formErrors.password && <p>{formErrors.password}</p>}
 
       <button type="submit">Crear</button>
 
@@ -106,4 +120,4 @@ const CreateUser = ({ onSuccess }) => {
   );
 };
 
-export default CreateUser;
+export default RegisterUser;
