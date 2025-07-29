@@ -1,5 +1,5 @@
 import styles from "./Header.module.css"
-import CreateUser from "../CreateUser/Create";
+import CreateUser from "../../viewss/Register/Register";
 import {useState} from "react"
 
 

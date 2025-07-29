@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import { validateRegister } from "../helpers/validateRegister"
+import { validateRegister } from "../../helpers/validateRegister.js"
 
 const RegisterUser = ({ onSuccess }) => {
   const [formData, setFormData] = useState({
@@ -36,8 +36,8 @@ const RegisterUser = ({ onSuccess }) => {
     }
 
     try {
-      // Ajustá la URL a tu endpoint real
-      const response = await axios.post("http://localhost:3000/users", formData);
+ 
+      const response = await axios.post("http://localhost:3000/users/register", formData);
 console.log("Usuario creado:", response.data);
 
       setSuccess("Usuario creado correctamente");
