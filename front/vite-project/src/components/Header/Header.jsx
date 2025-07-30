@@ -3,13 +3,14 @@ import CreateUser from "../../viewss/Register/Register";
 import {useState} from "react"
 
 
+
 const Header = ()=> {
 const [showRegister, setShowRegister] = useState(false);
 return (
-    <header className={styles.header}>
-        <h1>Consultorio Odontológico Central</h1>
+    <header class = "">
+        <h1 >Consultorio Odontológico Central</h1>
         <div>
-            <button className={styles.registerButton}
+            <button class = ""
               onClick={() => setShowRegister(true)} >REGISTRARSE</button>
         </div>
 

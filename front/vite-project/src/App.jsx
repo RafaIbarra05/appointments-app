@@ -1,19 +1,21 @@
-import Header from './components/Header/Header.jsx'
-import NavBar from './components/NavBar/NavBar.jsx'
+import { Routes, Route } from "react-router-dom";
+import NavBar from './viewss/NavBar/NavBar.jsx'
 import Home from './viewss/Home/Home.jsx'
+import Register from "./viewss/Register/Register.jsx"
+import Login from "./viewss/Login/Login.jsx"
 import MisTurnos from './viewss/MisTurnos/MisTurnos.jsx'
 import './App.css'
 
 function App() {
-
-  console.log("App renderizada")
-
   return (
     <>
-    <Header/>  
-{/*     <NavBar/> */}
- <Home/>
-{/* <MisTurnos/> */}
+      <NavBar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/turnos" element={<MisTurnos />} />
+      </Routes>
     </>
   )
 }

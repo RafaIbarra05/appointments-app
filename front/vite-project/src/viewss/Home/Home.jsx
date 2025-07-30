@@ -1,21 +1,31 @@
-import styles from "./Home.module.css"
+
 import HomeImg from "../../assets/ImgHome.jpg"
+import { Link } from "react-router-dom";
 
 const Home = () => {
 return (
     <>
-    <section className={styles.containerHome}>
-        <img src={HomeImg} alt="HomeIgm"  className={styles.containerImg} />
-        <div className={styles.containerText}>
-        <h1>Este es el componente Home</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime consequatur,
-         vero dicta voluptas placeat totam similique veniam hic,
-         quis vel quae cumque exercitationem cum impedit commodi nemo dolores eos eius?
-         Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officiis fugit nam deleniti suscipit
-          expedita quia vero reprehenderit repellendus in voluptatibus ipsam sequi cupiditate,
-          debitis adipisci, illum at beatae labore porro?</p>
-        </div>
+    <section className="min-h-screen bg-gray-200 flex flex-col justify-center items-center text-center p-6">
+      <h1 className="text-5xl font-bold text-cyan-800 mb-4">Bienvenido a Turnos App</h1>
+      <p className="text-lg text-gray-700 mb-6 max-w-xl">
+        Gestioná tus turnos de forma rápida, sencilla y segura.
+      </p>
+      <div className="flex gap-4">
+        <Link
+          to="/register"
+          className="bg-cyan-700 text-white px-6 py-2 rounded-xl hover:bg-cyan-950 transition"
+        >
+          Registrarse
+        </Link>
+        <Link
+          to="/login"
+          className="bg-gray-300 text-cyan-950 px-6 py-2 rounded-xl hover:bg-gray-400 transition"
+        >
+          Iniciar Sesión
+        </Link>
+      </div>
     </section>
+
     </>
 )
 }
