@@ -5,26 +5,34 @@ import { Link } from "react-router-dom";
 const Home = () => {
 return (
     <>
-    <section className="min-h-screen bg-gray-200 flex flex-col justify-center items-center text-center p-6">
-      <h1 className="text-5xl font-bold text-cyan-800 mb-4">Bienvenido a Turnos App</h1>
-      <p className="text-lg text-gray-700 mb-6 max-w-xl">
-        Gestioná tus turnos de forma rápida, sencilla y segura.
-      </p>
-      <div className="flex gap-4">
-        <Link
-          to="/register"
-          className="bg-cyan-700 text-white px-6 py-2 rounded-xl hover:bg-cyan-950 transition"
-        >
-          Registrarse
-        </Link>
-        <Link
-          to="/login"
-          className="bg-gray-300 text-cyan-950 px-6 py-2 rounded-xl hover:bg-gray-400 transition"
-        >
-          Iniciar Sesión
-        </Link>
-      </div>
-    </section>
+    <div className="flex flex-col">
+      {/* Sección 1: Imagen de fondo con texto */}
+      <section
+        className="h-210 bg-cover bg-center flex items-center justify-center"
+        style={{ backgroundImage: "url('/backgroundHome.jpg')" }}
+      >
+        <h1 className="text-white text-5xl md:text-6xl font-bold text-center px-4 hover:text-cyan-500 transition duration-400">
+          Bienvenido a la App de Turnos
+        </h1>
+      </section>
+
+      {/* Sección 2: Imagen a la derecha, texto a la izquierda */}
+      <section className=" flex flex-col md:flex-row items-center justify-between p-20 m-8">
+        <div className="md:w-1/2 mb-6 md:mb-0">
+          <h2 className="text-4xl md:text-5x1 font-bold mb-4">Gestioná tus turnos</h2>
+          <p className="text-lg md:text-xl text-gray-700 mb-6">
+            Registrate o iniciá sesión para ver tus turnos, agregar nuevos o cancelar los que ya no necesitás.
+          </p>
+          <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded transition duration-200">
+            Comenzar
+          </button>
+        </div>
+        <div className="md:w-1/2 flex justify-end">
+          <img src="/backgroundImg.jpg" alt="Turnos" className="w-full max-h-200 object-cover rounded-4xl shadow-lg" />
+         
+        </div>
+      </section>
+    </div>
 
     </>
 )
