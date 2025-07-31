@@ -58,65 +58,107 @@ console.log("Usuario creado:", response.data);
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Crear Usuario</h2>
+    <form
+  onSubmit={handleSubmit}
+  className="bg-white shadow-md rounded-lg px-8 pt-6 pb-8 mb-4 w-full max-w-md mx-auto mt-24"
+>
+  <h2 className="text-2xl font-bold text-center mb-6 text-cyan-800">Crear Usuario</h2>
 
-      <input
-        type="text"
-        name="name"
-        placeholder="Nombre"
-        value={formData.name}
-        onChange={handleChange}
-      />
-   {formErrors.name && <p>{formErrors.name}</p>}
-      <input
-        type="date"
-        name="birthdate"
-        placeholder="Fecha de nacimiento"
-        value={formData.birthdate}
-        onChange={handleChange}
-      />
- {formErrors.birthdate && <p>{formErrors.birthdate}</p>}
+  <div className="mb-4">
+    <input
+      type="text"
+      name="name"
+      placeholder="Nombre"
+      value={formData.name}
+      onChange={handleChange}
+      className="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+    />
+    {formErrors.name && (
+      <p className="text-red-500 text-sm mt-1">{formErrors.name}</p>
+    )}
+  </div>
 
-      <input
-        type="email"
-        name="email"
-        placeholder="Correo electrónico"
-        value={formData.email}
-        onChange={handleChange}
-      />
-   {formErrors.email && <p>{formErrors.email}</p>}
-      <input
-        type="text"
-        name="nDni"
-        placeholder="DNI"
-        value={formData.nDni}
-        onChange={handleChange}
-      />
- {formErrors.nDni && <p>{formErrors.nDni}</p>}
-      <input
-        type="text"
-        name="username"
-        placeholder="Usuario"
-        value={formData.username}
-        onChange={handleChange}
-      />
-    {formErrors.username && <p>{formErrors.username}</p>}
+  <div className="mb-4">
+    <input
+      type="date"
+      name="birthdate"
+      placeholder="Fecha de nacimiento"
+      value={formData.birthdate}
+      onChange={handleChange}
+      className="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+    />
+    {formErrors.birthdate && (
+      <p className="text-red-500 text-sm mt-1">{formErrors.birthdate}</p>
+    )}
+  </div>
 
-      <input
-        type="password"
-        name="password"
-        placeholder="Contraseña"
-        value={formData.password}
-        onChange={handleChange}
-      />
-    {formErrors.password && <p>{formErrors.password}</p>}
+  <div className="mb-4">
+    <input
+      type="email"
+      name="email"
+      placeholder="Correo electrónico"
+      value={formData.email}
+      onChange={handleChange}
+      className="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+    />
+    {formErrors.email && (
+      <p className="text-red-500 text-sm mt-1">{formErrors.email}</p>
+    )}
+  </div>
 
-      <button type="submit">Crear</button>
+  <div className="mb-4">
+    <input
+      type="text"
+      name="nDni"
+      placeholder="DNI"
+      value={formData.nDni}
+      onChange={handleChange}
+      className="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+    />
+    {formErrors.nDni && (
+      <p className="text-red-500 text-sm mt-1">{formErrors.nDni}</p>
+    )}
+  </div>
 
-      {success && <p>{success}</p>}
-      {error && <p>{error}</p>}
-    </form>
+  <div className="mb-4">
+    <input
+      type="text"
+      name="username"
+      placeholder="Usuario"
+      value={formData.username}
+      onChange={handleChange}
+      className="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+    />
+    {formErrors.username && (
+      <p className="text-red-500 text-sm mt-1">{formErrors.username}</p>
+    )}
+  </div>
+
+  <div className="mb-6">
+    <input
+      type="password"
+      name="password"
+      placeholder="Contraseña"
+      value={formData.password}
+      onChange={handleChange}
+      className="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+    />
+    {formErrors.password && (
+      <p className="text-red-500 text-sm mt-1">{formErrors.password}</p>
+    )}
+  </div>
+
+  <button
+    type="submit"
+    className="bg-cyan-700 hover:bg-cyan-900 text-white font-bold py-3 px-6 rounded w-full transition duration-200"
+  >
+    Crear
+  </button>
+
+  {success && <p className="text-green-600 text-center mt-4">{success}</p>}
+  {error && <p className="text-red-600 text-center mt-4">{error}</p>}
+</form>
+
   );
 };
 

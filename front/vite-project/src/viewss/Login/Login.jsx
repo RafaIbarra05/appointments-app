@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
 import axios from "axios";
 import { validateLogin } from "../../helpers/validateLogin";
 
@@ -7,7 +9,7 @@ const LoginUser = ({ onSuccess }) => {
     username: "",
     password: "",
   });
-
+  const { login } = useContext(AuthContext);
   const [formErrors, setFormErrors] = useState({});
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -31,7 +33,8 @@ const LoginUser = ({ onSuccess }) => {
 
     try {
       const res = await axios.post("http://localhost:3000/users/login", formData);
-console.log("Iniciar sesion:", res.data);
+  console.log("Iniciar sesion:", res.data);
+  login(res.data.name || formData.username); 
       setSuccess("Inicio de sesión exitoso");
       setFormErrors({});
       setFormData({ username: "", password: "" });
@@ -45,32 +48,51 @@ console.log("Iniciar sesion:", res.data);
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Iniciar Sesión</h2>
+   <form
+  onSubmit={handleSubmit}
+  className="bg-white shadow-md rounded-lg px-8 pt-6 pb-8 mb-4 w-full max-w-md mx-auto mt-24"
+>
+  <h2 className="text-2xl font-bold text-center mb-6 text-cyan-800">Iniciar Sesión</h2>
 
-      <input
-        type="text"
-        name="username"
-        placeholder="Usuario"
-        value={formData.username}
-        onChange={handleChange}
-      />
-      {formErrors.username && <p>{formErrors.username}</p>}
+  <div className="mb-4">
+    <input
+      type="text"
+      name="username"
+      placeholder="Usuario"
+      value={formData.username}
+      onChange={handleChange}
+      className="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+    />
+    {formErrors.username && (
+      <p className="text-red-500 text-sm mt-1">{formErrors.username}</p>
+    )}
+  </div>
 
-      <input
-        type="password"
-        name="password"
-        placeholder="Contraseña"
-        value={formData.password}
-        onChange={handleChange}
-      />
-      {formErrors.password && <p>{formErrors.password}</p>}
+  <div className="mb-6">
+    <input
+      type="password"
+      name="password"
+      placeholder="Contraseña"
+      value={formData.password}
+      onChange={handleChange}
+      className="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+    />
+    {formErrors.password && (
+      <p className="text-red-500 text-sm mt-1">{formErrors.password}</p>
+    )}
+  </div>
 
-      <button type="submit">Ingresar</button>
+  <button
+    type="submit"
+    className="bg-cyan-700 hover:bg-cyan-900 text-white font-bold py-3 px-6 rounded w-full transition duration-200"
+  >
+    Ingresar
+  </button>
 
-      {success && <p>{success}</p>}
-      {error && <p>{error}</p>}
-    </form>
+  {success && <p className="text-green-600 text-center mt-4">{success}</p>}
+  {error && <p className="text-red-600 text-center mt-4">{error}</p>}
+</form>
+
   );
 };
 
