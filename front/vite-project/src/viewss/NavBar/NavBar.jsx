@@ -22,6 +22,7 @@ const { isAuthenticated, logout } = useContext(AuthContext);
 
         {isAuthenticated && (
           <>
+           <Link to="/crear-turno" className="hover:text-cyan-500">Crear Turno</Link>
             <Link to="/turnos" className="hover:text-cyan-500">Mis Turnos</Link>
             <button
               onClick={logout}

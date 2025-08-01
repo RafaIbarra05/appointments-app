@@ -4,6 +4,7 @@ import Home from './viewss/Home/Home.jsx'
 import Register from "./viewss/Register/Register.jsx"
 import Login from "./viewss/Login/Login.jsx"
 import MisTurnos from './viewss/MisTurnos/MisTurnos.jsx'
+import CrearTurno from './viewss/CrearTurno/CrearTurno.jsx'
 import './App.css'
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/turnos" element={<MisTurnos />} />
+        <Route path="/crear-turno" element={<CrearTurno />} />
       </Routes>
     </>
   )

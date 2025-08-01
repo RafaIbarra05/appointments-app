@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import axios from "axios";
 import { validateRegister } from "../../helpers/validateRegister.js"
+import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../../context/AuthContext.jsx";
 
 const RegisterUser = ({ onSuccess }) => {
   const [formData, setFormData] = useState({
@@ -11,7 +13,8 @@ const RegisterUser = ({ onSuccess }) => {
     username: "",
     password: ""
   });
-
+  const navigate = useNavigate();
+  const { login } = useContext(AuthContext);
   const [formErrors, setFormErrors] = useState({});
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -38,7 +41,7 @@ const RegisterUser = ({ onSuccess }) => {
     try {
  
       const response = await axios.post("http://localhost:3000/users/register", formData);
-console.log("Usuario creado:", response.data);
+      console.log("Usuario creado:", response.data);
 
       setSuccess("Usuario creado correctamente");
       setFormData({
@@ -51,7 +54,10 @@ console.log("Usuario creado:", response.data);
       });
           setFormErrors({});
 
-      if (onSuccess) onSuccess(); // Por si querés cerrar el modal o actualizar lista
+         login(response.data.user);
+
+      if (onSuccess) onSuccess();
+      navigate("/"); // Por si querés cerrar el modal o actualizar lista
     } catch {
       setError("Error al crear usuario");
     }
