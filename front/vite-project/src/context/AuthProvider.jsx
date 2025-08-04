@@ -6,13 +6,21 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem("user"));
-    if (storedUser) {
-      setUser(storedUser);
+useEffect(() => {
+  const storedUser = localStorage.getItem("user");
+  if (storedUser) {        
+    try {
+      const userData = JSON.parse(storedUser);
+      setUser(userData);
       setIsAuthenticated(true);
+    } catch (error) {
+      console.error("Error parsing user data from localStorage:", error);
+    
+      localStorage.removeItem("user");
     }
-  }, []);
+  }
+}, []);
+
 
   const login = (userData) => {
     setUser(userData);

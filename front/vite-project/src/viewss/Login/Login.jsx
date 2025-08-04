@@ -3,6 +3,7 @@ import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import axios from "axios";
 import { validateLogin } from "../../helpers/validateLogin";
+import { useNavigate } from "react-router-dom";
 
 const LoginUser = ({ onSuccess }) => {
   const [formData, setFormData] = useState({
@@ -10,6 +11,7 @@ const LoginUser = ({ onSuccess }) => {
     password: "",
   });
   const { login } = useContext(AuthContext);
+  const navigate = useNavigate();
   const [formErrors, setFormErrors] = useState({});
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -34,12 +36,14 @@ const LoginUser = ({ onSuccess }) => {
     try {
       const res = await axios.post("http://localhost:3000/users/login", formData);
   console.log("Iniciar sesion:", res.data);
-  login(res.data.name || formData.username); 
+  login(res.data.user); 
+  console.log("Usuario guardado en contexto:", res.data.user);
       setSuccess("Inicio de sesión exitoso");
       setFormErrors({});
       setFormData({ username: "", password: "" });
 
-      if (onSuccess) onSuccess(); // Ej: cerrar modal o redirigir
+      if (onSuccess) onSuccess();
+        navigate("/"); // Ej: cerrar modal o redirigir
     } catch (err) {
       setError(
         err?.response?.data?.message || "Error al iniciar sesión"

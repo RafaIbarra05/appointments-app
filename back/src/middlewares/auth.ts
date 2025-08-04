@@ -1,11 +1,15 @@
-import { NextFunction, Request, Response } from "express";
+import { Request, Response, NextFunction } from "express";
 
-const auth = (req:Request,res:Response,next:NextFunction) => { 
-    const {token} = req.headers
-    if (token === "autenticado") next();
-    else res.status(400).json({message:"Error.Falta autenticacion"})
+const auth = (req: Request, res: Response, next: NextFunction): void => {
+  const userId = Number(req.headers["userid"]);
+
+  if (!userId) {
+    res.status(401).json({ message: "Usuario no autenticado" });
+    return;
+  }
+
+  req.user = { id: userId };
+  next();
 };
-
-
 
 export default auth;

@@ -4,7 +4,7 @@ import axios from "axios";
 import { AuthContext } from "../../context/AuthContext";
 
 const CrearTurno = () => {
-  const { user } = useContext(AuthContext); // 👈 de acá sacamos userId
+  const { user } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -13,6 +13,9 @@ const CrearTurno = () => {
     status: "Active",
   });
 
+  const [success, setSuccess] = useState("");
+  const [error, setError] = useState("");
+
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -20,23 +23,42 @@ const CrearTurno = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!form.date || !form.time) {
+      setError("Por favor completa todos los campos.");
+      return;
+    }
+
+    const selectedDateTime = new Date(`${form.date}T${form.time}`);
+    if (selectedDateTime < new Date()) {
+      setError("No puedes crear un turno en el pasado.");
+      return;
+    }
+
     const newAppointment = {
       ...form,
-      userId: user.id, // 👈 asumimos que el usuario logueado tiene su ID en contexto
+      userId: user.id,
     };
 
     try {
       await axios.post("http://localhost:3000/appointments/schedule", newAppointment);
-      navigate("/turnos"); // 👈 redirigir a MisTurnos
+      setSuccess("Turno creado correctamente.");
+      setError("");
+      setForm({ date: "", time: "", status: "Active" });
+      setTimeout(() => navigate("/turnos"), 1000); // breve espera antes de redirigir
     } catch (err) {
-      console.error("Error al crear turno:", err);
+      setError("Error al crear turno.");
+      console.error("Error:", err);
     }
   };
 
   return (
     <div className="max-w-md mx-auto mt-8 bg-white p-6 rounded shadow">
       <h2 className="text-2xl font-bold mb-4">Crear Turno</h2>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+
+      {success && <p className="text-green-600">{success}</p>}
+      {error && <p className="text-red-600">{error}</p>}
+
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4 mt-4">
         <label>
           Fecha:
           <input
@@ -59,19 +81,6 @@ const CrearTurno = () => {
             className="border p-2 rounded w-full"
             required
           />
-        </label>
-
-        <label>
-          Estado:
-          <select
-            name="status"
-            value={form.status}
-            onChange={handleChange}
-            className="border p-2 rounded w-full"
-          >
-            <option value="Active">Activo</option>
-            <option value="Cancelled">Cancelado</option>
-          </select>
         </label>
 
         <button
