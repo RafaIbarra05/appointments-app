@@ -32,11 +32,18 @@ return (
          
         </div>
       </section>
-      <footer className="bg-cyan-800 text-white text-center py-6 mt-10">
-  <p className="text-sm">
-    © {new Date().getFullYear()} Consultorio Odontológico Central. Todos los derechos reservados.
-  </p>
+   <footer className="bg-cyan-800 text-white py-6 mt-10">
+  <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+    <p className="text-sm text-center md:text-left mb-2 md:mb-0">
+      © {new Date().getFullYear()} Consultorio Odontológico Central. Todos los derechos reservados.
+    </p>
+    <p className="text-base md:text-right font-semibold">
+
+      Atención: Lunes a Viernes de 08:00 hs a 18:00 hs
+    </p>
+  </div>
 </footer>
+
 
     </div>
 

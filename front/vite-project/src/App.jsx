@@ -6,7 +6,7 @@ import Login from "./viewss/Login/Login.jsx"
 import MisTurnos from './viewss/MisTurnos/MisTurnos.jsx'
 import CrearTurno from './viewss/CrearTurno/CrearTurno.jsx'
 import TurnoDetail from './viewss/MisTurnos/TurnoDetail.jsx';
-import './App.css'
+
 
 function App() {
   return (
