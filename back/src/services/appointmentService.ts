@@ -5,8 +5,10 @@ import { AppointmentRepository } from "../repositories/Appointments.Repository";
 
 import { getUsersByIdService } from "./usersService";
 
-export const getAppService = async (): Promise<Appointment[]> => {
-  return await AppointmentRepository.find();
+export const getAppService = async (userId: number): Promise<Appointment[]> => {
+  return await AppointmentRepository.find({
+    where: { user: { id: userId } },
+  });
 };
 
 export const getAppByIdService = async (id: number): Promise<Appointment> => {
@@ -20,6 +22,7 @@ export const cancelledAppService = async (id: number): Promise<Appointment> => {
   if (!appFound) throw new Error(`El turno ${id} no fue encontrado`);
 
   appFound.status = Status.cancelled;
+  await AppointmentRepository.save(appFound);
   return appFound;
 };
 
@@ -32,7 +35,7 @@ export const registerAppService = async (
     appointment.date,
     appointment.time
   );
-  AppointmentRepository.validateExistApp(
+  await AppointmentRepository.validateExistApp(
     appointment.userId,
     appointment.date,
     appointment.time

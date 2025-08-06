@@ -1,49 +1,3 @@
-/* import { useEffect, useState, useContext } from "react";
-import axios from "axios";
-import TurnoCard from "./TurnoCard";
-import { AuthContext } from "../../context/AuthContext";
-
-const MisTurnos = () => {
-  const { user } = useContext(AuthContext);
-  const [turnos, setTurnos] = useState([]);
-
-  useEffect(() => {
-    const fetchTurnos = async () => {
-      try {
-        const res = await axios.get("http://localhost:3000/appointments");
-        const turnosUsuario = res.data.filter(
-          (t) => t.userId === user.id
-        );
-        setTurnos(turnosUsuario);
-      } catch (err) {
-        console.error("Error al traer turnos:", err);
-      }
-    };
-
-    if (user?.id) {
-      fetchTurnos();
-    }
-  }, [user]);
-
-  return (
-    <div className="p-8 max-w-3xl mx-auto">
-      <h2 className="text-3xl font-bold mb-6 text-center">Mis Turnos</h2>
-
-      <div className="grid gap-4">
-        {turnos.length > 0 ? (
-          turnos.map((turno) => (
-            <TurnoCard key={turno.id} turno={turno} />
-          ))
-        ) : (
-          <p className="text-center text-gray-500">No tenés turnos registrados.</p>
-        )}
-      </div>
-    </div>
-  );
-};
-
-export default MisTurnos;
- */
 import { useEffect, useState, useContext } from "react";
 import axios from "axios";
 import { AuthContext } from "../../context/AuthContext";
@@ -51,16 +5,20 @@ import { useNavigate } from "react-router-dom";
 import TurnoCard from "./TurnoCard";
 
 const MisTurnos = () => {
-  const { user } = useContext(AuthContext);
   const [turnos, setTurnos] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const { user , turnoActualizado, setTurnoActualizado } = useContext(AuthContext);
 
   useEffect(() => {
-     if (!user) return;
+     if (!user) {
+    console.log("user no disponible aún");
+    return;
+  }
+  console.log("user:", user);
     const fetchTurnos = async () => {
       try {
-        const res = await axios.get("http://localhost:3000/appointments");
+        const res = await axios.get(`http://localhost:3000/appointments?_=${Date.now()}`,{headers:{userid:String(user.id)}});
         const turnosUsuario = res.data.data;
         setTurnos(turnosUsuario);
       } catch (error) {
@@ -69,9 +27,15 @@ const MisTurnos = () => {
         setLoading(false);
       }
     };
-
+    
     fetchTurnos();
-  }, [user]);
+     return () => setTurnoActualizado(false);
+  }, [user, turnoActualizado,setTurnoActualizado]);
+  
+  
+  const handleCardClick = (id) => {
+    navigate(`/turno/${id}`); 
+  };
 
   if (loading) {
     return <p className="text-center mt-10 text-lg">Cargando turnos...</p>;
@@ -79,10 +43,6 @@ const MisTurnos = () => {
 
   return (
     <div className="max-w-4xl mx-auto mt-8 px-4">
-      <h1 className="text-2xl font-semibold mb-6">
-        Bienvenido {user.id}!
-      </h1>
-
       {turnos.length === 0 ? (
         <div className="text-center mt-12">
           <p className="text-lg mb-4">Aún no tenés turnos programados.</p>
@@ -96,7 +56,7 @@ const MisTurnos = () => {
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {turnos.map((turno) => (
-            <TurnoCard key={turno.id} turno={turno} />
+            <TurnoCard key={turno.id} turno={turno} onClick={handleCardClick}/>
           ))}
         </div>
       )}

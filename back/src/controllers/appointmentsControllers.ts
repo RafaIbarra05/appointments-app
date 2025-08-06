@@ -11,9 +11,11 @@ export const getAppointments = async (
   res: Response
 ): Promise<void> => {
   try {
+    const userId = req.user!.id;
+    const appointments = await getAppService(userId);
     res.status(200).json({
       mesage: `Obtener listado de todos los turnos`,
-      data: await getAppService(),
+      data: await appointments,
     });
   } catch (error) {
     res.status(404).json({
@@ -42,9 +44,18 @@ export const scheduleAppointment = async (
   res: Response
 ): Promise<void> => {
   try {
+    const userId = req.user!.id; // 👈 usamos ! porque el middleware ya validó
+
+    const appointmentData = {
+      ...req.body,
+      userId,
+    };
+
+    const newAppointment = await registerAppService(appointmentData);
+
     res.status(201).json({
       mesagge: `Agendar un nuevo turno`,
-      data: await registerAppService(req.body),
+      data: newAppointment,
     });
   } catch (error) {
     res.status(400).json({

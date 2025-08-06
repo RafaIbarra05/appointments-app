@@ -38,12 +38,29 @@ const LoginUser = ({ onSuccess }) => {
   console.log("Iniciar sesion:", res.data);
   login(res.data.user); 
   console.log("Usuario guardado en contexto:", res.data.user);
+
+ const SESSION_DURATION_MS = 60 * 60 * 1000; // 1 hora
+      const expiresAt = Date.now() + SESSION_DURATION_MS;
+
+      const userWithExpiry = {
+        ...res.data.user,
+        expiresAt,
+      };
+
+      // ✅ 3. Guardamos en el contexto y localStorage
+      login(userWithExpiry); // ← asegurate de que tu AuthProvider guarde este valor correctamente
+      console.log("Usuario guardado en contexto:", userWithExpiry);
+
+
+
+
+
       setSuccess("Inicio de sesión exitoso");
       setFormErrors({});
       setFormData({ username: "", password: "" });
 
       if (onSuccess) onSuccess();
-        navigate("/"); // Ej: cerrar modal o redirigir
+        navigate("/"); 
     } catch (err) {
       setError(
         err?.response?.data?.message || "Error al iniciar sesión"

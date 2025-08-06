@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { AuthContext } from "../../context/AuthContext";
@@ -10,11 +10,14 @@ const CrearTurno = () => {
   const [form, setForm] = useState({
     date: "",
     time: "",
-    status: "Active",
+
   });
 
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
+
+    useEffect(() => {
+  }, [user]);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -34,17 +37,26 @@ const CrearTurno = () => {
       return;
     }
 
-    const newAppointment = {
-      ...form,
-      userId: user.id,
-    };
 
+
+const newAppointment = {
+...form,
+  userId: user.id,
+};
     try {
-      await axios.post("http://localhost:3000/appointments/schedule", newAppointment);
+      console.log("📤 Enviando turno con userId:", user?.id);
+      if (!user || !user.id) {
+  navigate("/login");
+  return;
+}
+
+     await axios.post("http://localhost:3000/appointments/schedule", newAppointment ,{headers:{userid:String(user.id)}});
+
+    
       setSuccess("Turno creado correctamente.");
       setError("");
-      setForm({ date: "", time: "", status: "Active" });
-      setTimeout(() => navigate("/turnos"), 1000); // breve espera antes de redirigir
+      setForm({ date: "", time: "",  userId: "" });
+      setTimeout(() => navigate("/turnos"), 1000);
     } catch (err) {
       setError("Error al crear turno.");
       console.error("Error:", err);

@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 
 const auth = (req: Request, res: Response, next: NextFunction): void => {
+  console.log("Header userid:", req.headers["userid"]);
   const userId = Number(req.headers["userid"]);
 
   if (!userId) {

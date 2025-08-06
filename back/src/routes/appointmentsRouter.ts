@@ -5,11 +5,13 @@ import {
   getAppointmentsById,
   scheduleAppointment,
 } from "../controllers/appointmentsControllers";
+import auth from "../middlewares/auth";
 
 const appointmentsRouter = Router();
 
 appointmentsRouter.get(
   "/",
+  auth,
   (req: Request, res: Response): Promise<void> => getAppointments(req, res)
 );
 appointmentsRouter.get(
@@ -18,6 +20,7 @@ appointmentsRouter.get(
 );
 appointmentsRouter.post(
   "/schedule",
+  auth,
   (req: Request, res: Response): Promise<void> => scheduleAppointment(req, res)
 );
 appointmentsRouter.put(
