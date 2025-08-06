@@ -8,7 +8,7 @@ const MisTurnos = () => {
   const [turnos, setTurnos] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
-  const { user , turnoActualizado, setTurnoActualizado } = useContext(AuthContext);
+  const { user , turnoActualizado, setTurnoActualizado} = useContext(AuthContext);
 
   useEffect(() => {
      if (!user) {

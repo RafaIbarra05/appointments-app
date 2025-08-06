@@ -4,8 +4,9 @@ import axios from "axios";
 import { AuthContext } from "../../context/AuthContext";
 
 const CrearTurno = () => {
-  const { user } = useContext(AuthContext);
+  const { user, isAuthenticated, loading} = useContext(AuthContext);
   const navigate = useNavigate();
+
 
   const [form, setForm] = useState({
     date: "",
@@ -16,8 +17,17 @@ const CrearTurno = () => {
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
 
-    useEffect(() => {
-  }, [user]);
+useEffect(() => {
+  console.log("🔍 Auth:", { loading, isAuthenticated });
+  if (!loading && !isAuthenticated) {
+    navigate("/login");
+  }
+}, [isAuthenticated, loading, navigate]);
+
+  if (loading) {
+    return <p className="text-center mt-10 text-gray-500">Cargando sesión...</p>;
+  }
+
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -37,19 +47,12 @@ const CrearTurno = () => {
       return;
     }
 
-
-
 const newAppointment = {
 ...form,
   userId: user.id,
 };
     try {
       console.log("📤 Enviando turno con userId:", user?.id);
-      if (!user || !user.id) {
-  navigate("/login");
-  return;
-}
-
      await axios.post("http://localhost:3000/appointments/schedule", newAppointment ,{headers:{userid:String(user.id)}});
 
     
@@ -57,10 +60,11 @@ const newAppointment = {
       setError("");
       setForm({ date: "", time: "",  userId: "" });
       setTimeout(() => navigate("/turnos"), 1000);
-    } catch (err) {
-      setError("Error al crear turno.");
-      console.error("Error:", err);
-    }
+    }catch (err) {
+  const errorMessage = err?.response?.data?.message || "Error al crear turno.";
+  setError(errorMessage);
+  console.error("Error:", err);
+}
   };
 
   return (

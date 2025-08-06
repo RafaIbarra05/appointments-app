@@ -13,28 +13,24 @@ const TurnoDetail = () => {
   useEffect(() => {
     const fetchTurno = async () => {
       try {
-        const res = await axios.get(`http://localhost:3000/appointments/${id}?_=${Date.now()}`,{ headers: {
-            userid: String(user.id),
-          }},);
+        const res = await axios.get(`http://localhost:3000/appointments/${id}?_=${Date.now()}`,{headers: {userid: String(user.id),}},)
           setTurno(res.data.data);
       } catch (err) {
         setError("No se pudo obtener el turno", err);
       }
-    };
+    }
 
     fetchTurno();
-  }, [id,user]);
+  },[id,user]);
+
 const [loading, setLoading] = useState(false);
 console.log("User ID:", user?.id)
+
   const cancelarTurno = async () => {
     console.log("Haciendo click");
      setLoading(true);
     try {
-     const response = await axios.put(`http://localhost:3000/appointments/cancel/${id}`, null, {
-        headers: {
-          userid: String(user.id),
-        },
-      });
+     const response = await axios.put(`http://localhost:3000/appointments/cancel/${id}`, null, {headers: {userid: String(user.id),},})     
       console.log("PUT response:", response.data);
       setTurno((prev) => ({ ...prev, status: "canceled" }));
       setTurnoActualizado(true);
@@ -64,9 +60,7 @@ console.log("User ID:", user?.id)
         <button
           onClick={cancelarTurno}
           disabled={loading}
-  className={`mt-6 px-4 py-2 rounded text-white ${
-    loading ? "bg-gray-400 cursor-not-allowed" : "bg-red-600 hover:bg-red-700"
-  }`}
+  className={` mt-6 px-4 py-2 rounded text-white ${loading ? "bg-gray-400 cursor-not-allowed" : "bg-red-600 hover:bg-red-700"}`}
         >
            {loading ? "Cancelando..." : "Cancelar Turno"}
         </button>

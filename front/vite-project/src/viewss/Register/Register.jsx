@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import axios from "axios";
 import { validateRegister } from "../../helpers/validateRegister.js"
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext.jsx";
 
 const RegisterUser = ({ onSuccess }) => {
@@ -33,15 +33,35 @@ const RegisterUser = ({ onSuccess }) => {
 
     const errors = validateRegister(formData);
     setFormErrors(errors);
-
     if (Object.keys(errors).length > 0) {
-      return; // Si hay errores, no seguimos con el submit
+     alert("Revisá los campos del formulario")
+      return;
     }
 
+
     try {
- 
       const response = await axios.post("http://localhost:3000/users/register", formData);
-      console.log("Usuario creado:", response.data);
+    setSuccess("✔ Usuario registrado con exito", response);
+
+    const res = await axios.get("http://localhost:3000/users");
+    const usuarios = res.data.data;
+
+    const userCreado = usuarios.find(u => u.email === formData.email);
+
+          if (!userCreado) {
+      setError("Usuario registrado, pero no se pudo identificar.");
+      return;
+    }
+
+      
+  const SESSION_DURATION_MS = 60 * 60 * 1000; // 1 hora
+  const expiresAt = Date.now() + SESSION_DURATION_MS;
+
+  const userWithExpiry = {
+    ...userCreado, expiresAt, 
+  };
+
+  login(userWithExpiry); // ✅ Solo esta llamada
 
       setSuccess("Usuario creado correctamente");
       setFormData({
@@ -54,10 +74,10 @@ const RegisterUser = ({ onSuccess }) => {
       });
           setFormErrors({});
 
-         login(response.data.user);
+  
 
       if (onSuccess) onSuccess();
-      navigate("/"); // Por si querés cerrar el modal o actualizar lista
+      navigate("/"); 
     } catch {
       setError("Error al crear usuario");
     }
@@ -163,6 +183,17 @@ const RegisterUser = ({ onSuccess }) => {
 
   {success && <p className="text-green-600 text-center mt-4">{success}</p>}
   {error && <p className="text-red-600 text-center mt-4">{error}</p>}
+
+  <p className="text-center text-sm mt-6 text-gray-600">
+  ¿Ya tienes cuenta?{" "}
+  <Link
+    to="/login"
+    className="text-cyan-700 hover:text-cyan-900 font-semibold"
+  >
+    Iniciá sesión
+  </Link>
+</p>
+
 </form>
 
   );

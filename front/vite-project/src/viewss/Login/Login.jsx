@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import axios from "axios";
 import { validateLogin } from "../../helpers/validateLogin";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link  } from "react-router-dom";
 
 const LoginUser = ({ onSuccess }) => {
   const [formData, setFormData] = useState({
@@ -34,21 +34,18 @@ const LoginUser = ({ onSuccess }) => {
     if (Object.keys(errors).length > 0) return;
 
     try {
-      const res = await axios.post("http://localhost:3000/users/login", formData);
+       const res = await axios.post("http://localhost:3000/users/login", formData);
   console.log("Iniciar sesion:", res.data);
-  login(res.data.user); 
-  console.log("Usuario guardado en contexto:", res.data.user);
 
- const SESSION_DURATION_MS = 60 * 60 * 1000; // 1 hora
-      const expiresAt = Date.now() + SESSION_DURATION_MS;
 
-      const userWithExpiry = {
-        ...res.data.user,
-        expiresAt,
-      };
+    const userWithExpiry = {
+    ...res.data.user,
+    expiry: Date.now() + 60 * 60 * 1000,
+    };
 
-      // ✅ 3. Guardamos en el contexto y localStorage
-      login(userWithExpiry); // ← asegurate de que tu AuthProvider guarde este valor correctamente
+
+
+      login(userWithExpiry); 
       console.log("Usuario guardado en contexto:", userWithExpiry);
 
 
@@ -112,6 +109,17 @@ const LoginUser = ({ onSuccess }) => {
 
   {success && <p className="text-green-600 text-center mt-4">{success}</p>}
   {error && <p className="text-red-600 text-center mt-4">{error}</p>}
+
+      {/* Enlace a registro */}
+    <p className="text-center text-sm mt-6 text-gray-600">
+      ¿No tienes cuenta?{" "}
+      <Link
+        to="/register"
+        className="text-cyan-700 hover:text-cyan-900 font-semibold"
+      >
+        Registrate
+      </Link>
+    </p>
 </form>
 
   );

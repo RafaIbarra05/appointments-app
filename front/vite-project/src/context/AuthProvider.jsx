@@ -7,6 +7,7 @@ export const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const SESSION_DURATION_MS = 60 * 60 * 1000;
   const [turnoActualizado, setTurnoActualizado] = useState(false)
+   const [loading, setLoading] = useState(true);
 
 useEffect(() => {
   const storedUser = localStorage.getItem("user");
@@ -19,7 +20,6 @@ useEffect(() => {
       } else {
           setUser(userData);
           setIsAuthenticated(true);
-
           const remainingTime = userData.expiresAt - now;
           setTimeout(logout, remainingTime);
        }
@@ -29,6 +29,7 @@ useEffect(() => {
       localStorage.removeItem("user");
     }
   }
+  setLoading(false);
 }, []);
 
 
@@ -53,7 +54,7 @@ useEffect(() => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated, login, logout, turnoActualizado, setTurnoActualizado }}>
+    <AuthContext.Provider value={{ user, isAuthenticated, login, logout, turnoActualizado, setTurnoActualizado, loading }}>
       {children}
     </AuthContext.Provider>
   );
